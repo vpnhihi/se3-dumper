@@ -112,7 +112,8 @@ func collectAll() -> [String: Any] {
     var scmib = [String: Any]()
     for k in SCMIB_KEYS {
         let mib = mibFrom(k)
-        scmib[k] = (mib.isEmpty ? "<bad mib>" : (scMIBRaw(mib).map { interpret($0) } ?? "<err>"))
+        if mib.isEmpty { scmib[k] = "<bad mib>" }
+        else { scmib[k] = scMIBRaw(mib).map { interpret($0) } ?? "<err>" }
     }
 
     var feat = [String: Any]()
