@@ -1,7 +1,0 @@
-name: smoke
-on: [push, workflow_dispatch]
-jobs:
-  linux:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "ubuntu runner OK"
